@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fast Money</title>
+    <style>
+        body { 
+            background-color: #050505; 
+            color: #ffffff; 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding-bottom: 70px;
+        }
+        .glow-text { 
+            color: #00ff66; 
+            text-shadow: 0 0 10px #00ff66; 
+            text-align: center; 
+        }
+        .btn { 
+            background: linear-gradient(90deg, #00cc55, #00ff66); 
+            color: #000; 
+            padding: 12px 20px; 
+            border: none; 
+            border-radius: 8px; 
+            font-weight: bold; 
+            width: 100%; 
+            margin: 10px 0; 
+            font-size: 16px; 
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+            cursor: pointer;
+        }
+        .btn-outline {
+            background: transparent;
+            color: #00ff66;
+            border: 1px solid #00ff66;
+            box-shadow: none;
+        }
+        .nav { 
+            position: fixed; 
+            bottom: 0; 
+            width: 100%; 
+            background: #111; 
+            display: flex; 
+            justify-content: space-around; 
+            padding: 15px 0; 
+            border-top: 1px solid #00ff66; 
+            z-index: 100;
+        }
+        .nav div { 
+            color: #777; 
+            cursor: pointer; 
+            text-align: center; 
+            font-size: 14px;
+            flex: 1;
+        }
+        .nav div.active { 
+            color: #00ff66; 
+            font-weight: bold; 
+            text-shadow: 0 0 8px #00ff66; 
+        }
+        .page { display: none; padding: 20px; }
+        .page.active { display: block; animation: fadeIn 0.3s; }
+        .card { 
+            border: 1px solid #222; 
+            padding: 15px; 
+            border-radius: 12px; 
+            margin-bottom: 15px; 
+            background: #111; 
+        }
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 8px 0; 
+            background: #1a1a1a; 
+            color: #00ff66; 
+            border: 1px solid #333; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+        }
+        input:focus { outline: none; border-color: #00ff66; }
+        .ticker { 
+            font-size: 14px; 
+            color: #00ff66; 
+            text-align: center; 
+            margin-top: 20px; 
+            padding: 10px; 
+            background: rgba(0, 255, 102, 0.1);
+            border-radius: 8px;
+        }
+        .header { text-align: center; padding-top: 20px; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2 class="glow-text">⚡ FAST MONEY ⚡</h2>
+        <p style="color: #aaa; font-size: 14px;">እንኳን ደህና መጡ!</p>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <div class="card" style="text-align: center;">
+            <p style="color: #aaa; margin:0;">አጠቃላይ ቀሪ ሂሳብ</p>
+            <h1 class="glow-text" id="balanceDisplay">0.00 ብር</h1>
+            <button class="btn" onclick="withdraw()">Withdraw</button>
+            <p id="withdrawStatus" style="color: #ffaa00; font-size: 12px; display: none;">Status: Pending...</p>
+        </div>
+        
+        <div class="ticker" id="liveTicker">
+            ማርታ 5,000 ብር አወጣች...
+        </div>
+    </div>
+
+    <!-- TASK PAGE -->
+    <div id="task" class="page">
+        <h3 class="glow-text">ስራዎች (Tasks)</h3>
+        
+        <div class="card">
+            <h4>1. ቻናሎችን ይቀላቀሉ</h4>
+            <button class="btn btn-outline" onclick="alert('ቻናል 1 ተቀላቅለዋል!')">Official Channel ጆይን</button>
+            <button class="btn btn-outline" onclick="alert('ቻናል 2 ተቀላቅለዋል!')">Sponsor Channel ጆይን</button>
+        </div>
+
+        <div class="card">
+            <h4>2. ስቶሪ ማድረግ (50 ብር)</h4>
+            <p style="font-size: 13px; color: #ccc;">ፎቶውን በቴሌግራም ስቶሪ ላይ ፖስት በማድረግ 50 ብር ያግኙ።</p>
+            <button class="btn" onclick="alert('ስቶሪዎ እየተረጋገጠ ነው... 50 ብር ወደ ሂሳብዎ ይገባል!')">Verify Story</button>
+        </div>
+
+        <div class="card">
+            <h4>3. የዕውቀት ጥያቄ</h4>
+            <p style="font-size: 14px;">በኢትዮጵያ የመጀመሪያው የራብ ዘመን መቼ ነበር?</p>
+            <button class="btn btn-outline" onclick="quizWrong()">A. 1984</button>
+            <button class="btn btn-outline" onclick="alert('ትክክል! 50 ብር አግኝተዋል!')">B. 1974</button>
+            <button class="btn btn-outline" onclick="quizWrong()">C. 1960</button>
+            <button class="btn btn-outline" onclick="quizWrong()">D. 1990</button>
+        </div>
+    </div>
+
+    <!-- REFERRAL PAGE -->
+    <div id="referral" class="page">
+        <h3 class="glow-text">ግብዣ (Referral)</h3>
+        <div class="card" style="text-align: center;">
+            <p>1 ሰው ሲጋብዙ <span style="color:#00ff66;">100 ብር</span> ያገኛሉ!</p>
+            <h2>ያጋበዙት ሰው፡ 0</h2>
+            <input type="text" value="https://t.me/fastermoneyearn_bot?start=12345" readonly>
+            <button class="btn" onclick="alert('ሊንኩ ኮፒ ተደርጓል!')">ሊንክ ኮፒ አድርግ</button>
+        </div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div id="profile" class="page">
+        <h3 class="glow-text">ፕሮፋይል</h3>
+        
+        <div class="card">
+            <label style="color:#aaa; font-size: 14px;">የእርስዎ ስም፡</label>
+            <input type="text" id="userName" value="ተጠቃሚ">
+            <button class="btn btn-outline" onclick="alert('ስምዎ ተስተካክሏል!')" style="padding: 8px; margin-top: 5px;">Save Name</button>
+        </div>
+
+        <div class="card">
+            <label style="color:#aaa; font-size: 14px;">የክፍያ መረጃ (ባንክ/ስልክ ቁጥር)፡</label>
+            <input type="text" id="paymentInfo" placeholder="ለምሳሌ፡ 1000123456789 CBE">
+            <button class="btn" onclick="savePayment()">Add / Edit Payment</button>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="nav">
+        <div class="active" onclick="switchTab('home', this)">Home</div>
+        <div onclick="switchTab('task', this)">Tasks</div>
+        <div onclick="switchTab('referral', this)">Referral</div>
+        <div onclick="switchTab('profile', this)">Profile</div>
+    </div>
+
+    <script>
+        // ታቦችን ለመቀያየር
+        function switchTab(tabId, el) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav div').forEach(n => n.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            el.classList.add('active');
+        }
+
+        // የዊዝድሮው (Withdraw) አሰራር
+        function withdraw() {
+            let info = document.getElementById('paymentInfo').value;
+            if(!info) {
+                alert("እባክዎ መጀመሪያ ፕሮፋይል (Profile) ላይ ገብተው የክፍያ መረጃዎን ያስገቡ!");
+                switchTab('profile', document.querySelectorAll('.nav div')[3]);
+                return;
+            }
+            alert("በጣም ብዙ ተጠቃሚዎች ክፍያ እየጠየቁ ስለሆነ ቢዚ ነን፤ ስለዚህ ክፍያዎ እስከ 3 ወይም 4 ቀናት ሊፈጅ ይችላል። እባክዎ በትዕግስት ይጠብቁ፣ ነገር ግን 100% እርግጠኛ ይሁኑ ይገባልዎታል።");
+            document.getElementById('balanceDisplay').innerText = "0.00 ብር";
+            document.getElementById('withdrawStatus').style.display = "block";
+        }
+
+        function savePayment() {
+            alert("የክፍያ መረጃዎ (Payment Info) በትክክል ሴቭ ተደርጓል!");
+        }
+
+        function quizWrong() {
+            alert("ተሳስተዋል! እባክዎ ከ1 ሰዓት በኋላ እንደገና ይሞክሩ።");
+        }
+
+        // Live Withdrawal ማሳያ (በየ 5 ሰከንዱ የሚቀያየር)
+        const names = ["አበበ", "ኤፍሬም", "ሄኖክ", "ከበደ", "ካሊድ", "ዮናስ", "ዳዊት", "ማርታ", "ሰለሞን", "ቤቲ", "ሮቤል", "አማኑኤል", "ሳምራዊት", "ሀዋ", "ብሩክ", "ቲቲ", "ጆን", "አቡ", "ናቲ", "ዘኪ"];
+        setInterval(() => {
+            let rName = names[Math.floor(Math.random() * names.length)];
+            let rMoney = (Math.floor(Math.random() * 50) * 100) + 5000; 
+            document.getElementById('liveTicker').innerText = `⚡ ${rName} ${rMoney} ብር አወጣ/ች!`;
+        }, 5000);
+    </script>
+
+</body>
+</html>
