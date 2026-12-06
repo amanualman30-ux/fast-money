@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fast Money</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d131f;
+            --card-bg: #151f32;
+            --primary: #00ff66;
+            --text-main: #ffffff;
+            --text-muted: #8b9bb4;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 80px;
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+        .user-greeting { display: flex; align-items: center; gap: 10px; }
+        .user-avatar { width: 40px; height: 40px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000; font-weight: bold; }
+        .container { padding: 0 15px; max-width: 500px; margin: 0 auto; }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .card.glow {
+            border: 1px solid rgba(0, 255, 102, 0.3);
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.1);
+        }
+        .balance-title { color: var(--text-muted); font-size: 14px; margin-bottom: 5px; }
+        .balance-amount { font-size: 36px; font-weight: bold; color: var(--primary); margin: 0; text-shadow: 0 0 10px rgba(0, 255, 102, 0.3); }
+        .btn {
+            background: linear-gradient(90deg, #00b09b, #96c93d);
+            color: #000;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .btn-outline {
+            background: rgba(0, 255, 102, 0.1);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        
+        .task-item { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 12px; margin-bottom: 10px; }
+        .task-info h4 { margin: 0 0 5px 0; font-size: 15px; }
+        .task-info p { margin: 0; font-size: 12px; color: var(--text-muted); }
+        .badge { background: rgba(0, 255, 102, 0.2); color: var(--primary); padding: 4px 8px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        
+        .payment-methods { display: flex; justify-content: space-between; margin-top: 15px; }
+        .pay-method { text-align: center; background: rgba(0,0,0,0.3); padding: 15px 10px; border-radius: 12px; width: 30%; font-size: 12px; color: var(--text-muted); border: 1px solid rgba(255,255,255,0.05); }
+        .pay-method i { font-size: 24px; margin-bottom: 8px; color: #fff; }
+        .pay-method.active { border-color: var(--primary); color: var(--primary); background: rgba(0, 255, 102, 0.05); }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background-color: #0a0f18;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            z-index: 1000;
+        }
+        .nav-item {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            cursor: pointer;
+            width: 25%;
+        }
+        .nav-item.active { color: var(--primary); }
+        .nav-item i { font-size: 22px; margin-bottom: 5px; display: block; }
+        
+        .page { display: none; }
+        .page.active { display: block; animation: slideUp 0.4s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .live-ticker { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 10px; margin-top: 15px; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; }
+        .live-ticker i { color: #ff4757; }
+    </style>
+</head>
+<body>
+
+    <div class="header-top container">
+        <div class="user-greeting">
+            <div class="user-avatar">FM</div>
+            <div>
+                <div style="font-size: 12px; color: var(--text-muted);">ሰላም,</div>
+                <div style="font-weight: bold;">ተጠቃሚ 👋</div>
+            </div>
+        </div>
+        <div>
+            <i class="fa-solid fa-headset" style="font-size: 20px; color: var(--text-muted);"></i>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <div class="card glow">
+                <div class="balance-title">Wallet Total Balance</div>
+                <h1 class="balance-amount">3,450.00 ETB</h1>
+                
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 12px;">
+                        <i class="fa-solid fa-gift" style="color:#f39c12; font-size: 24px; margin-bottom: 10px;"></i>
+                        <div style="font-size: 12px; color: var(--text-muted);">Daily Bonus</div>
+                        <div style="color: var(--primary); font-weight: bold;">+10 Birr</div>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 12px;">
+                        <i class="fa-solid fa-play-circle" style="color:#3498db; font-size: 24px; margin-bottom: 10px;"></i>
+                        <div style="font-size: 12px; color: var(--text-muted);">Watch Videos</div>
+                        <button class="btn btn-outline" style="padding: 6px; font-size: 12px; margin-top: 5px;"><i class="fa-solid fa-play"></i> Play 1/5</button>
+                    </div>
+                </div>
+
+                <div class="live-ticker">
+                    <i class="fa-solid fa-bolt"></i> <span id="tickerText">ሰለሞን • 5,000 Birr (Telebirr)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TASK PAGE -->
+        <div id="task" class="page">
+            <h3 style="margin-top:0;">ተግባራት (Tasks)</h3>
+            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">ተግባራትን አጠናቀው ተጨማሪ ብር ያግኙ</p>
+            
+            <div class="card">
+                <div class="task-item">
+                    <div class="task-info">
+                        <i class="fa-brands fa-telegram" style="color:#0088cc; font-size: 20px; float: left; margin-right: 10px;"></i>
+                        <h4>Official Channel</h4>
+                        <p>Join our main channel</p>
+                    </div>
+                    <span class="badge">+20 ETB</span>
+                </div>
+                <button class="btn btn-outline" onclick="alert('ቻናል ተቀላቅለዋል!')">Join Channel</button>
+            </div>
+
+            <div class="card">
+                <div class="task-item">
+                    <div class="task-info">
+                        <i class="fa-solid fa-camera" style="color:#e1306c; font-size: 20px; float: left; margin-right: 10px;"></i>
+                        <h4>Story አጋራ</h4>
+                        <p>Post our bot on your story</p>
+                    </div>
+                    <span class="badge">+50 ETB</span>
+                </div>
+                <button class="btn btn-outline" onclick="alert('Storyዎ እየተረጋገጠ ነው!')">Verify Story</button>
+            </div>
+
+            <div class="card">
+                <div class="task-item">
+                    <div class="task-info">
+                        <i class="fa-solid fa-brain" style="color:#9b59b6; font-size: 20px; float: left; margin-right: 10px;"></i>
+                        <h4>የዕውቀት ጥያቄ</h4>
+                        <p>በኢትዮጵያ የመጀመሪያው የራብ ዘመን መቼ ነበር?</p>
+                    </div>
+                    <span class="badge">+50 ETB</span>
+                </div>
+                <div class="grid-2">
+                    <button class="btn btn-outline" style="padding: 10px;" onclick="wrongAnswer()">1984</button>
+                    <button class="btn btn-outline" style="padding: 10px;" onclick="alert('ትክክል! 50 ብር አግኝተዋል')">1974</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- REFERRAL PAGE -->
+        <div id="referral" class="page">
+            <h3 style="margin-top:0;">ሰዎችን ጋብዝ (Referral)</h3>
+            <div class="card glow" style="text-align: center;">
+                <h3>Invite your friends now!</h3>
+                <p style="color: var(--text-muted); font-size: 14px;">Your Referral Reward <span class="badge">+100 ETB</span></p>
+                
+                <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 8px; margin: 15px 0; color: var(--primary); font-family: monospace;">
+                    https://t.me/fastmoney_bot?start=12345
+                </div>
+                
+                <button class="btn" onclick="alert('ሊንኩ ኮፒ ተደርጓል!')"><i class="fa-solid fa-copy"></i> Copy Link</button>
+            </div>
+            
+            <div class="grid-2">
+                <div class="card" style="text-align: center; padding: 15px;">
+                    <div style="color: var(--text-muted); font-size: 12px;">Your Referrals</div>
+                    <div style="font-size: 24px; font-weight: bold;">12</div>
+                </div>
+                <div class="card" style="text-align: center; padding: 15px;">
+                    <div style="color: var(--text-muted); font-size: 12px;">Total Earned</div>
+                    <div style="font-size: 24px; font-weight: bold; color: var(--primary);">1,200 ETB</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFILE PAGE -->
+        <div id="profile" class="page">
+            <div class="card" style="display: flex; align-items: center; gap: 15px;">
+                <div class="user-avatar" style="width: 60px; height: 60px; font-size: 24px;">FM</div>
+                <div>
+                    <h3 style="margin: 0;">ተጠቃሚ</h3>
+                    <div style="color: var(--text-muted); font-size: 12px;">ID: FM123456</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span style="color: var(--text-muted);">Available Balance</span>
+                    <span style="font-weight: bold;">3,450 ETB</span>
+                </div>
+                <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.05); margin: 15px 0;">
+                
+                <h4 style="margin: 0 0 15px 0;">Payment Methods</h4>
+                <div class="payment-methods">
+                    <div class="pay-method active">
+                        <i class="fa-solid fa-mobile-screen"></i><br>TeleBirr
+                    </div>
+                    <div class="pay-method">
+                        <i class="fa-solid fa-building-columns"></i><br>CBE
+                    </div>
+                    <div class="pay-method">
+                        <i class="fa-solid fa-building-columns"></i><br>Abyssinia
+                    </div>
+                </div>
+                
+                <div style="background: rgba(255, 170, 0, 0.1); border: 1px solid rgba(255, 170, 0, 0.3); padding: 12px; border-radius: 8px; margin-top: 20px; color: #ffaa00; font-size: 12px; display: flex; gap: 10px; align-items: center;">
+                    <i class="fa-solid fa-circle-info" style="font-size: 20px;"></i>
+                    <div>
+                        <strong>Minimum Cashout</strong><br>
+                        5,000 ETB
+                    </div>
+                </div>
+
+                <button class="btn" style="margin-top: 20px;" onclick="withdraw()"><i class="fa-solid fa-money-bill-wave"></i> Withdraw Money</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('home', this)">
+            <i class="fa-solid fa-house"></i><br>Home
+        </div>
+        <div class="nav-item" onclick="switchTab('task', this)">
+            <i class="fa-solid fa-list-check"></i><br>Task
+        </div>
+        <div class="nav-item" onclick="switchTab('referral', this)">
+            <i class="fa-solid fa-users"></i><br>Referral
+        </div>
+        <div class="nav-item" onclick="switchTab('profile', this)">
+            <i class="fa-solid fa-user"></i><br>Profile
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            element.classList.add('active');
+        }
+
+        function withdraw() {
+            alert("በጣም ብዙ ተጠቃሚዎች ክፍያ እየጠየቁ ስለሆነ ቢዚ ነን፤ ስለዚህ ክፍያዎ እስከ 3 ወይም 4 ቀናት ሊፈጅ ይችላል። እባክዎ በትዕግስት ይጠብቁ፣ ነገር ግን 100% እርግጠኛ ይሁኑ ይገባልዎታል።");
+        }
+
+        function wrongAnswer() {
+            alert("ተሳስተዋል! እባክዎ ከ1 ሰዓት በኋላ እንደገና ይሞክሩ።");
+        }
+
+        // Live Ticker Logic
+        const names = ["ሰለሞን", "ማርታ", "ሄኖክ", "አበበ", "ቤቲ", "ካሊድ", "ዮናስ", "ዳዊት"];
+        const banks = ["Telebirr", "CBE", "Abyssinia"];
+        setInterval(() => {
+            const rName = names[Math.floor(Math.random() * names.length)];
+            const rBank = banks[Math.floor(Math.random() * banks.length)];
+            const rMoney = (Math.floor(Math.random() * 50) * 100) + 5000;
+            document.getElementById('tickerText').innerText = `${rName} • ${rMoney} Birr (${rBank})`;
+        }, 5000);
+    </script>
+</body>
+</html>
